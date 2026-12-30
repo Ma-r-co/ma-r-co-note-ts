@@ -19,7 +19,7 @@ export const createPages: GatsbyNode["createPages"] = async ({
   const tagPage = path.resolve(`./src/templates/tag-page/index.tsx`);
   const result = await graphql<CreatePagesQuery>(
     `
-      {
+      query CreatePages {
         allMarkdownRemark(sort: { frontmatter: { date: DESC } }, limit: 1000) {
           edges {
             node {
