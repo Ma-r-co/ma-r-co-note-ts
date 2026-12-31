@@ -3,8 +3,9 @@ interface Props {
   url: string;
   title: string;
 }
-const u = encodeURIComponent(Astro.props.url);
-const t = encodeURIComponent(Astro.props.title);
+const { url, title } = Astro.props;
+const u = encodeURIComponent(url);
+const t = encodeURIComponent(title);
 const links = [
   { name: "X", href: `https://x.com/intent/post?url=${u}&text=${t}` },
   { name: "Facebook", href: `https://www.facebook.com/sharer/sharer.php?u=${u}` },
@@ -28,4 +29,21 @@ const links = [
       </li>
     ))
   }
+  <li>
+    {/* 端末の共有メニューを開く。対応していないブラウザでは、下の選択肢を出す */}
+    <details class="share-more" data-url={url} data-title={title}>
+      <summary aria-label="Eメールやその他の方法で共有" title="Eメールやその他の方法で共有">
+        <svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.5M7.5 8 12 3.5 16.5 8M5 12.5V20.5H19V12.5" /></svg>
+      </summary>
+      <div class="share-menu">
+        <a href={`mailto:?subject=${t}&body=${encodeURIComponent(`${title}\n${url}`)}`}>Eメール</a>
+        <a href={`https://social-plugins.line.me/lineit/share?url=${u}`} target="_blank" rel="noopener">LINE</a>
+        <button type="button" hidden>リンクをコピー</button>
+      </div>
+    </details>
+  </li>
 </ul>
+
+<script>
+  import "../scripts/share";
+</script>
