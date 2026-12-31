@@ -133,10 +133,11 @@ article {
   outline-offset: 4px;
 }
 
+/* 下にある広告に重ならないよう、上に開く */
 .share-menu {
   position: absolute;
   z-index: 4;
-  top: 52px;
+  bottom: 52px;
   left: 0;
   width: 176px;
   padding: 6px 0;
