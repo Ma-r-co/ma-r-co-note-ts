@@ -17,6 +17,96 @@ article {
   margin-top: 88px;
 }
 
+/* ---------- 目次 ---------- */
+
+.toc {
+  margin: 0 0 48px;
+  line-height: 1.7;
+}
+
+.toc summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  color: var(--sub);
+  list-style: none;
+  cursor: pointer;
+}
+
+.toc summary::-webkit-details-marker {
+  display: none;
+}
+
+.toc summary::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+
+.toc[open] summary::after {
+  transform: translateY(2px) rotate(225deg);
+}
+
+.toc summary:hover {
+  color: var(--ink);
+}
+
+.toc summary:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+}
+
+.toc ul {
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.toc a {
+  display: inline-block;
+  padding: 6px 0;
+}
+
+/* ---------- シェアボタン ---------- */
+
+.share {
+  display: flex;
+  gap: 8px;
+  margin: 64px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.share a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: var(--panel);
+  text-decoration: none;
+}
+
+.share a:hover {
+  background: var(--accent);
+}
+
+.share svg {
+  width: 17px;
+  height: 17px;
+  fill: currentColor;
+}
+
+.share b {
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
 /* ---------- 本文 ---------- */
 
 article .body :is(h2, h3, h4) {

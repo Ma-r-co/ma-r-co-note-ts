@@ -1,0 +1,31 @@
+---
+interface Props {
+  url: string;
+  title: string;
+}
+const u = encodeURIComponent(Astro.props.url);
+const t = encodeURIComponent(Astro.props.title);
+const links = [
+  { name: "X", href: `https://x.com/intent/post?url=${u}&text=${t}` },
+  { name: "Facebook", href: `https://www.facebook.com/sharer/sharer.php?u=${u}` },
+  { name: "はてなブックマーク", href: `https://b.hatena.ne.jp/add?mode=confirm&url=${u}&title=${t}` },
+];
+---
+
+<ul class="share" aria-label="この記事をシェア">
+  {
+    links.map(({ name, href }) => (
+      <li>
+        <a href={href} target="_blank" rel="noopener" aria-label={`${name}でシェア`} title={`${name}でシェア`}>
+          {name === "X" && (
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.66l-5.21-6.82-5.97 6.82H1.68l7.73-8.84L1.25 2.25h6.83l4.71 6.23zm-1.16 17.52h1.83L7.08 4.13H5.12z" /></svg>
+          )}
+          {name === "Facebook" && (
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.7 22v-8.6h2.9l.45-3.4H13.7V7.85c0-.98.27-1.65 1.68-1.65h1.8V3.15A24 24 0 0 0 14.56 3c-2.6 0-4.38 1.58-4.38 4.5V10H7.25v3.4h2.93V22z" /></svg>
+          )}
+          {name === "はてなブックマーク" && <b aria-hidden="true">B!</b>}
+        </a>
+      </li>
+    ))
+  }
+</ul>
