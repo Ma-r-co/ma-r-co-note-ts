@@ -43,58 +43,27 @@
 .tiles {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
   margin: 0;
   padding: 0;
+  border-top: 1px solid var(--ink);
   list-style: none;
 }
 
-/* 画像がない記事は、カテゴリの色と絵柄で代わりにする */
 .tile {
   position: relative;
-  isolation: isolate;
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
-  min-height: 212px;
-  overflow: hidden;
-  border-radius: 14px;
-  background: var(--tile);
-  color: var(--on-tile);
-}
-
-.tile svg {
-  position: absolute;
-  top: 16px;
-  right: 18px;
-  height: 54px;
-}
-
-.tile img {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.tile-text {
-  padding: 78px 20px 15px;
-}
-
-/* 画像の上でも読めるように、文字の後ろだけを暗くする。長いタイトルでは暗い範囲も広がる */
-.photo .tile-text {
-  padding-top: 56px;
-  background: linear-gradient(transparent, rgb(20 20 20 / 78%) 56px, rgb(20 20 20 / 86%));
-  color: #fff;
+  justify-content: space-between;
+  min-height: 176px;
+  padding: 22px 24px 20px;
+  border-bottom: 1px solid var(--tile-line);
+  --tile-line: #deded9;
 }
 
 .tile a {
-  display: block;
-  font-size: 18px;
+  font-size: 19px;
   font-weight: 500;
-  line-height: 1.5;
+  line-height: 1.55;
 }
 
 /* タイル全体を押せるようにする */
@@ -117,20 +86,56 @@
 
 .tile:has(a:focus-visible) {
   outline: 2px solid var(--ink);
-  outline-offset: 3px;
+  outline-offset: -2px;
+}
+
+.tile-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-top: 16px;
 }
 
 .tile time {
-  display: block;
-  margin-top: 3px;
-  font-size: 13px;
-  line-height: 1.6;
+  color: #6e6e6e;
+  font-size: 14px;
+  line-height: 1.4;
   font-variant-numeric: tabular-nums;
+}
+
+.tile svg {
+  display: block;
+  height: 38px;
+  color: var(--icon);
+}
+
+/* 縦の線は列の間だけに引き、左右の端は本文の幅にそろえる */
+@media (min-width: 901px) {
+  .tile:not(:nth-child(3n + 1)) {
+    border-left: 1px solid var(--tile-line);
+  }
+
+  .tile:nth-child(3n + 1) {
+    padding-left: 0;
+  }
+
+  .tile:nth-child(3n) {
+    padding-right: 0;
+  }
 }
 
 @media (max-width: 900px) {
   .tiles {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  .tile:nth-child(odd) {
+    padding-left: 0;
+  }
+
+  .tile:nth-child(even) {
+    padding-right: 0;
+    border-left: 1px solid var(--tile-line);
   }
 
   .tile:nth-child(9) {
@@ -147,29 +152,25 @@
     margin-bottom: 48px;
   }
 
-  .tiles {
-    gap: 10px;
-  }
-
   .tile {
-    min-height: 172px;
-  }
-
-  .tile svg {
-    top: 12px;
-    right: 12px;
-    height: 34px;
-  }
-
-  .tile-text {
-    padding: 50px 13px 10px;
+    min-height: 150px;
+    padding: 15px 14px 14px;
   }
 
   .tile a {
     font-size: 15px;
+    line-height: 1.5;
+  }
+
+  .tile-foot {
+    margin-top: 10px;
   }
 
   .tile time {
     font-size: 12px;
+  }
+
+  .tile svg {
+    height: 28px;
   }
 }
