@@ -306,7 +306,7 @@ article .body :not(pre) > code {
 }
 
 /* 画面より長い式(日本語の説明が入ったもの)だけ、途中で折り返す */
-article .body .katex .base {
+article .body .katex .katex-base {
   width: fit-content;
   max-width: 100%;
   white-space: normal;
