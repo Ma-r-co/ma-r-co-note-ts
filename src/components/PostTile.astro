@@ -14,17 +14,17 @@ const { category, date, image } = post.data;
 const { tile, ink } = CATEGORIES[category];
 ---
 
-<li class="tile" style={`--tile:${tile};--ink-on-tile:${ink}`}>
-  <div class="eyecatch">
-    {
-      image ? (
-        <Image src={image} alt="" widths={[360, 720]} sizes="(max-width: 900px) 50vw, 360px" loading={eager ? "eager" : "lazy"} />
-      ) : (
-        <CategorySymbol category={category} />
-      )
-    }
-    <span class="label">{category}</span>
+<li class:list={["tile", { photo: image }]} style={`--tile:${tile};--on-tile:${ink}`}>
+  {
+    image ? (
+      <Image src={image} alt="" widths={[360, 720]} sizes="(max-width: 900px) 50vw, 360px" loading={eager ? "eager" : "lazy"} />
+    ) : (
+      <CategorySymbol category={category} />
+    )
+  }
+  <div class="tile-text">
+    <span class="visually-hidden">{category}</span>
+    <a href={postUrl(post)}>{displayTitle(post)}</a>
+    <time datetime={date.toISOString().slice(0, 10)}>{formatDate(date)}</time>
   </div>
-  <a href={postUrl(post)}>{displayTitle(post)}</a>
-  <time class="date" datetime={date.toISOString().slice(0, 10)}>{formatDate(date)}</time>
 </li>
