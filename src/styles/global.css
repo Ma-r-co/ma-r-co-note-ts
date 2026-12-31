@@ -81,7 +81,7 @@ a {
 
 /* ふだん下線がないリンクは、マウスを乗せると下線が出る */
 a:hover,
-.row:hover:not(:has(.dot:hover)) :is(a, .date) {
+.row:hover:not(:has(.cat:hover)) :is(a, .date) {
   text-decoration: underline;
   text-decoration-color: var(--accent);
   text-decoration-thickness: 3px;
@@ -190,10 +190,18 @@ footer a {
 .row {
   position: relative;
   display: flex;
+  align-items: flex-end;
+  gap: 16px;
+  padding: 11px 0;
+}
+
+.row-text {
+  display: flex;
+  flex: 1;
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 0 32px;
-  padding: 11px 0;
+  min-width: 0;
 }
 
 /* 行全体を押せるようにする */
@@ -220,7 +228,7 @@ footer a {
 }
 
 @media (min-width: 641px) {
-  .row {
+  .row-text {
     flex-wrap: nowrap;
     gap: 16px;
   }
@@ -228,15 +236,6 @@ footer a {
   .date {
     flex: none;
   }
-}
-
-.end {
-  white-space: nowrap;
-}
-
-.sp {
-  display: inline-block;
-  width: 23px;
 }
 
 .more {
@@ -253,7 +252,7 @@ footer a {
   font-weight: 500;
 }
 
-/* ---------- カテゴリの丸とバッジ ---------- */
+/* ---------- カテゴリのアイコンとバッジ ---------- */
 
 .badge {
   display: inline-block;
@@ -266,49 +265,56 @@ footer a {
   vertical-align: 1px;
 }
 
-.dot {
+/* 見た目の幅は26px。押せる範囲は広げておく */
+.cat {
   position: relative;
   z-index: 1;
-  display: inline-block;
-  width: 36px;
+  flex: none;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  width: 40px;
   height: 44px;
-  margin: -14px -10px -14px -26px;
+  margin: -7px 0 -7px -14px;
   padding: 0;
   border: 0;
   background: none;
+  color: var(--c);
   font: inherit;
   letter-spacing: inherit;
-  vertical-align: middle;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
 
-.dot:focus-visible {
-  outline-offset: -6px;
+.cat:focus-visible {
+  outline-offset: -4px;
 }
 
+.cat svg {
+  height: 19px;
+  transition: opacity 0.12s ease;
+}
+
+/* アイコンの位置から左へ伸びて、名前つきのバッジになる */
 .pip {
-  --ease: 0.32s cubic-bezier(0.35, 0.6, 0.2, 1);
   position: absolute;
-  top: 17px;
-  left: 13px;
-  width: 10px;
-  height: 10px;
+  top: 11px;
+  right: 0;
+  width: 26px;
+  height: 22px;
   overflow: hidden;
   border-radius: 5px;
-  background: var(--c);
+  background: var(--b);
+  opacity: 0;
   transition:
-    left var(--ease),
-    top var(--ease),
-    width var(--ease),
-    height var(--ease),
-    background-color 0.32s ease;
+    width 0.32s cubic-bezier(0.35, 0.6, 0.2, 1),
+    opacity 0.12s ease;
 }
 
 .lab {
   position: absolute;
   top: 0;
-  left: 0;
+  right: 0;
   width: var(--w);
   color: var(--f);
   font-size: 12px;
@@ -316,44 +322,34 @@ footer a {
   line-height: 22px;
   text-align: center;
   white-space: nowrap;
-  opacity: 0;
-  transition: opacity 0.08s ease;
 }
 
-.dot.on {
+.cat.on {
   z-index: 3;
 }
 
-.dot.on .pip {
-  top: 11px;
-  left: calc(13px - var(--dx, 0px));
-  width: var(--w);
-  height: 22px;
-  background: var(--b);
+.cat.on svg {
+  opacity: 0;
 }
 
-.dot.on .lab {
+.cat.on .pip {
+  width: var(--w);
   opacity: 1;
-  transition: opacity 0.18s ease 0.14s;
 }
 
 /* タッチ画面では、押したあとに :hover が残るため分けておく */
 @media (hover: hover) {
-  .dot:hover {
+  .cat:hover {
     z-index: 3;
   }
 
-  .dot:hover .pip {
-    top: 11px;
-    left: calc(13px - var(--dx, 0px));
-    width: var(--w);
-    height: 22px;
-    background: var(--b);
+  .cat:hover svg {
+    opacity: 0;
   }
 
-  .dot:hover .lab {
+  .cat:hover .pip {
+    width: var(--w);
     opacity: 1;
-    transition: opacity 0.18s ease 0.14s;
   }
 }
 
@@ -437,8 +433,7 @@ footer a {
 
 @media (prefers-reduced-motion: reduce) {
   .pip,
-  .lab,
-  .dot .lab,
+  .cat svg,
   .nav {
     transition: none !important;
   }

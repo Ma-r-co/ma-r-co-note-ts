@@ -22,17 +22,15 @@ const fill = (element: Element, chars: string[], marked: boolean[]) => {
 };
 
 const highlight = (row: HTMLElement) => {
-  const chars = [...(row.dataset.title ?? "")];
+  const link = row.querySelector("a");
+  if (!link) return;
+  const chars = [...(link.textContent ?? "")];
   const marked = chars.map(() => false);
   const length = [...needle].length;
   for (let i = 0; i + length <= chars.length; i++) {
     if (chars.slice(i, i + length).join("").toLowerCase() === needle) marked.fill(true, i, i + length);
   }
-  const head = row.querySelector(".head");
-  const tail = row.querySelector(".tail");
-  if (!head || !tail) return;
-  fill(head, chars.slice(0, -1), marked.slice(0, -1));
-  fill(tail, chars.slice(-1), marked.slice(-1));
+  fill(link, chars, marked);
 };
 
 if (needle) {
