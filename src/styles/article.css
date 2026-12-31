@@ -169,14 +169,40 @@ article .body :is(h2, h3, h4) {
   scroll-margin-top: 24px;
 }
 
+/* 章: 左に藍の棒 / 節: 藍色の文字 */
 article .body h2 {
-  margin: 64px 0 14px;
-  font-size: 18px;
+  position: relative;
+  margin: 80px 0 18px;
+  padding-left: 18px;
+  font-size: 22px;
+  line-height: 1.5;
+}
+
+article .body h2::before {
+  content: "";
+  position: absolute;
+  top: 0.2em;
+  bottom: 0.2em;
+  left: 0;
+  width: 6px;
+  border-radius: 3px;
+  background: #2a4b9b;
 }
 
 article .body h3 {
-  margin: 40px 0 10px;
-  font-size: 16px;
+  margin: 48px 0 12px;
+  color: #2a4b9b;
+  font-size: 18px;
+}
+
+@media (max-width: 640px) {
+  article .body h2 {
+    font-size: 21px;
+  }
+
+  article .body h3 {
+    font-size: 17px;
+  }
 }
 
 article .body h4 {
