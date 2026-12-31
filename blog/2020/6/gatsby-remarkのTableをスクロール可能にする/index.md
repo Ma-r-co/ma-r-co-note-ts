@@ -3,6 +3,7 @@ title: Gatsby Markdownのテーブルをレスポンシブにしてタイトル�
 date: 2020-06-08T00:00:00.000Z
 description: gatsby-remarkでテーブルを書くときに, レスポンシブ表示にしてかつタイトルをつける方法を解説する. スマホなど横幅が小さい画面のときは, テーブルが横スクロールで表示されるようになる.
 slug: gatsby-remark-table-styling
+category: IT
 tags: 
   - Gatsby
   - JavaScript

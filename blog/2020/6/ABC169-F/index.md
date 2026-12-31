@@ -3,6 +3,7 @@ title: 【Python】ABC169 F - Knapsack for All Subsets 解説
 date: 2020-06-23T00:00:00.000Z
 description: ABC169 F問題のPython解法をメモ. 考察:難, 実装:易の典型的なDP問題ですね.
 slug: abc-169-f-work-log
+category: 競技プログラミング
 tags: 
   - Python
   - 競プロ

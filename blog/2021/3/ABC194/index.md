@@ -3,6 +3,7 @@ title: 【Python】ABC194 解説
 date: 2021-03-06T00:00:00.000Z
 description: AtCoder Beginner Contest 194(ABC194)に参加しました。結果は5完477位パフォーマンス1845. A~F問題の解説およびPython解答例を掲載します。
 slug: abc-194-work-log
+category: 競技プログラミング
 tags: 
   - Python
   - 競プロ
@@ -160,7 +161,7 @@ print(ans)
 
 <adsense></adsense>
 
-##　F - Digits Paradise in Hexadecimal
+## F - Digits Paradise in Hexadecimal
 解説AC。  
 
 `桁DP`は検討したけど、計算量を減らす工夫がまったく思いつかなかった。。。  

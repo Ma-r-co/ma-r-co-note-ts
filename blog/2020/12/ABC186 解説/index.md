@@ -3,6 +3,7 @@ title: 【Python】パナソニックプログラミングコンテスト(ABC186
 date: 2020-12-19T00:00:00.000Z
 description: パナソニックプログラミングコンテスト(ABC185)に参加しました。結果は4完2023位パフォーマンス1017. A~F問題の解説およびPython解答例を掲載します。
 slug: abc-186-work-log
+category: 競技プログラミング
 tags: 
   - Python
   - 競プロ

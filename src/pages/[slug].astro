@@ -1,0 +1,44 @@
+---
+import "katex/dist/katex.min.css";
+import "../styles/article.css";
+import { render } from "astro:content";
+import Badge from "../components/Badge.astro";
+import PostRow from "../components/PostRow.astro";
+import Layout from "../layouts/Layout.astro";
+import { type Post, displayTitle, formatDate, getPosts, getRelatedPosts } from "../lib/posts";
+
+interface Props {
+  post: Post;
+  related: Post[];
+}
+
+export const getStaticPaths = async () => {
+  const posts = await getPosts();
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post, related: getRelatedPosts(posts, post) },
+  }));
+};
+
+const { post, related } = Astro.props;
+const { title, description, category, date } = post.data;
+const { Content } = await render(post);
+// 埋め込みコードに読み込みのscriptが付いていない記事だけ、こちらで読み込む
+const body = post.body ?? "";
+const needsTweetScript = body.includes("twitter-tweet") && !body.includes("widgets.js");
+---
+
+<Layout title={title} description={description} type="article" floatingBar>
+  <main class="wrap">
+    <article>
+      <h1>{displayTitle(post)}</h1>
+      <p class="meta"><Badge category={category} /><time datetime={date.toISOString().slice(0, 10)}>{formatDate(date)}</time></p>
+      <div class="body"><Content /></div>
+    </article>
+    <section class="next">
+      <h2 class="small">次に読む</h2>
+      {related.map((other) => <PostRow post={other} />)}
+    </section>
+  </main>
+  {needsTweetScript && <script is:inline async src="https://platform.twitter.com/widgets.js" />}
+</Layout>

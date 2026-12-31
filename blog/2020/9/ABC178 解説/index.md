@@ -3,6 +3,7 @@ title: 【Python】ABC178 解説
 date: 2020-09-12T00:00:00.000Z
 description: AtCoder Beginner Contest 178(ABC178)のPythonによる解答・解説を載せます.
 slug: abc-178-work-log
+category: 競技プログラミング
 tags: 
   - Python
   - 競プロ

@@ -3,6 +3,7 @@ title: 【Python】ABC196 解説
 date: 2021-03-20T00:00:00.000Z
 description: AtCoder Beginner Contest 196(ABC196)に参加しました。結果は4完857位パフォーマンス1573. A~F問題の解説およびPython解答例を掲載します。
 slug: abc-196-work-log
+category: 競技プログラミング
 tags: 
   - Python
   - 競プロ
@@ -163,7 +164,7 @@ for x in X:
 
 <adsense></adsense>
 
-##　F - Coprime Present
+## F - Coprime Present
 TBA
 
 ## まとめ

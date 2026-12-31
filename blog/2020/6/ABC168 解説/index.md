@@ -3,6 +3,7 @@ title: 【Python】ABC168 解説
 date: 2020-06-26T00:00:00.000Z
 description: AtCoder Beginner Contest 168(ABC168)をPythonで解答・解説します.
 slug: abc-168-work-log
+category: 競技プログラミング
 tags: 
   - Python
   - 競プロ

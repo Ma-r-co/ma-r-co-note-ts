@@ -1,0 +1,445 @@
+:root {
+  --bg: #fcfcfb;
+  --ink: #1c1c1c;
+  --sub: #6e6e6e;
+  --accent: #c4ec00;
+  --panel: #f4f4f2;
+  --line: #deded9;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: clip;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Inter", "Noto Sans JP", sans-serif;
+  font-size: 16px;
+  line-height: 1.9;
+  letter-spacing: 0.02em;
+  word-break: auto-phrase;
+  overflow-wrap: anywhere;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.wrap {
+  max-width: 688px;
+  margin: 0 auto;
+  padding-left: 24px;
+  padding-right: 24px;
+}
+
+main {
+  padding-top: 88px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+h1.small,
+h2.small {
+  margin: 0 0 20px;
+  color: var(--sub);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: inherit;
+}
+
+h2.small {
+  margin-bottom: 12px;
+}
+
+mark {
+  background: var(--accent);
+  color: inherit;
+}
+
+/* ---------- リンク ---------- */
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ふだん下線がないリンクは、マウスを乗せると下線が出る */
+a:hover,
+.row:hover:not(:has(.dot:hover)) :is(a, .date) {
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 5px;
+}
+
+/* 下線があるリンクは、マウスを乗せると背景が塗られる */
+a.u,
+.body a {
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 5px;
+}
+
+a.u:is(:hover, :focus-visible),
+.body a:is(:hover, :focus-visible) {
+  padding-bottom: 4px;
+  background: var(--accent);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+:is(a, input, textarea, button, .table):focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+}
+
+/* ---------- ヘッダーとフッター ---------- */
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 72px;
+}
+
+.site {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.icon {
+  flex: none;
+  width: 28px;
+  height: 28px;
+}
+
+[role="search"] {
+  margin: 0;
+}
+
+[role="search"] input {
+  display: block;
+  width: 88px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: right;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+/* 入力中は、長めの言葉も見えるように広げる */
+[role="search"] input:is(:focus, :not(:placeholder-shown)) {
+  width: 160px;
+}
+
+[role="search"] input::-webkit-search-cancel-button {
+  display: none;
+}
+
+::placeholder {
+  color: var(--sub);
+  opacity: 1;
+}
+
+footer {
+  padding-top: 96px;
+  padding-bottom: 72px;
+  color: var(--sub);
+  font-size: 14px;
+}
+
+footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 28px;
+}
+
+footer a {
+  padding: 10px 0;
+}
+
+/* ---------- 記事の一覧 ---------- */
+
+.row {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 32px;
+  padding: 11px 0;
+}
+
+/* 行全体を押せるようにする */
+.row a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.row a:focus-visible {
+  outline: none;
+}
+
+.row a:focus-visible::after {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.date {
+  color: var(--sub);
+  font-size: 14px;
+  line-height: 30px;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (min-width: 641px) {
+  .row {
+    flex-wrap: nowrap;
+    gap: 16px;
+  }
+
+  .date {
+    flex: none;
+  }
+}
+
+.end {
+  white-space: nowrap;
+}
+
+.sp {
+  display: inline-block;
+  width: 23px;
+}
+
+.more {
+  margin: 28px 0 0;
+}
+
+.year + .year {
+  margin-top: 56px;
+}
+
+.year h2 {
+  margin: 0 0 8px;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+/* ---------- カテゴリの丸とバッジ ---------- */
+
+.badge {
+  display: inline-block;
+  padding: 0 10px;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 22px;
+  white-space: nowrap;
+  vertical-align: 1px;
+}
+
+.dot {
+  position: relative;
+  z-index: 1;
+  display: inline-block;
+  width: 36px;
+  height: 44px;
+  margin: -14px -10px -14px -26px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  letter-spacing: inherit;
+  vertical-align: middle;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.dot:focus-visible {
+  outline-offset: -6px;
+}
+
+.pip {
+  --ease: 0.32s cubic-bezier(0.35, 0.6, 0.2, 1);
+  position: absolute;
+  top: 17px;
+  left: 13px;
+  width: 10px;
+  height: 10px;
+  overflow: hidden;
+  border-radius: 5px;
+  background: var(--c);
+  transition:
+    left var(--ease),
+    top var(--ease),
+    width var(--ease),
+    height var(--ease),
+    background-color 0.32s ease;
+}
+
+.lab {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--w);
+  color: var(--f);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 22px;
+  text-align: center;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.08s ease;
+}
+
+.dot.on {
+  z-index: 3;
+}
+
+.dot.on .pip {
+  top: 11px;
+  left: calc(13px - var(--dx, 0px));
+  width: var(--w);
+  height: 22px;
+  background: var(--b);
+}
+
+.dot.on .lab {
+  opacity: 1;
+  transition: opacity 0.18s ease 0.14s;
+}
+
+/* タッチ画面では、押したあとに :hover が残るため分けておく */
+@media (hover: hover) {
+  .dot:hover {
+    z-index: 3;
+  }
+
+  .dot:hover .pip {
+    top: 11px;
+    left: calc(13px - var(--dx, 0px));
+    width: var(--w);
+    height: 22px;
+    background: var(--b);
+  }
+
+  .dot:hover .lab {
+    opacity: 1;
+    transition: opacity 0.18s ease 0.14s;
+  }
+}
+
+/* ---------- 固定ページとフォーム ---------- */
+
+.page .body {
+  margin-top: 40px;
+  line-height: 2;
+}
+
+.page .body p {
+  margin: 0 0 16px;
+}
+
+.page .body h2 {
+  margin: 48px 0 14px;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+.contact {
+  margin-top: 40px;
+}
+
+.contact label {
+  display: block;
+  margin: 0 0 6px;
+  font-weight: 500;
+}
+
+.contact label span {
+  margin-left: 10px;
+  color: var(--sub);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.contact :is(input, textarea) {
+  display: block;
+  width: 100%;
+  margin-bottom: 28px;
+  padding: 10px 14px;
+  border: 1px solid #8a8a86;
+  border-radius: 0;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+}
+
+.contact textarea {
+  resize: vertical;
+}
+
+.contact .g-recaptcha {
+  min-height: 78px;
+}
+
+#captcha-error {
+  margin: 8px 0 0;
+}
+
+#captcha-error:empty {
+  display: none;
+}
+
+.contact button {
+  height: 52px;
+  margin-top: 32px;
+  padding: 0 44px;
+  border: 0;
+  border-radius: 0;
+  background: var(--accent);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 500;
+  letter-spacing: inherit;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pip,
+  .lab,
+  .dot .lab,
+  .nav {
+    transition: none !important;
+  }
+}

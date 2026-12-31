@@ -1,0 +1,15 @@
+---
+import PostRow from "../components/PostRow.astro";
+import Layout from "../layouts/Layout.astro";
+import { getPosts } from "../lib/posts";
+
+const posts = (await getPosts()).slice(0, 8);
+---
+
+<Layout>
+  <main class="wrap">
+    <h1 class="small">記事</h1>
+    {posts.map((post) => <PostRow post={post} />)}
+    <p class="more"><a class="u" href="/archive/">すべての記事</a></p>
+  </main>
+</Layout>

@@ -3,6 +3,7 @@ title: 【Python】AtCoder - 30代社会人が始めて1年半で青色になり
 date: 2021-05-09T00:00:00.000Z
 description: 30代になってからAtCoderを始めて、1年半を経てようやく青色になりました. 使用言語はPython. 
 slug: what-to-do-to-break-1600
+category: 競技プログラミング
 tags: 
   - Python
   - 競プロ

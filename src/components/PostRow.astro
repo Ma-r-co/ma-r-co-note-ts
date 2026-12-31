@@ -1,0 +1,23 @@
+---
+import { CATEGORIES } from "../lib/categories";
+import { type Post, displayTitle, formatDate, postUrl } from "../lib/posts";
+
+interface Props {
+  post: Post;
+  /** 年ごとの一覧では MM.DD だけを出す */
+  shortDate?: boolean;
+  /** 検索ページ用。絞り込みの対象になる文字列を付ける */
+  searchable?: boolean;
+}
+const { post, shortDate = false, searchable = false } = Astro.props;
+const { category, date, tags, keywords, title: fullTitle } = post.data;
+const { dot, bg, fg, width } = CATEGORIES[category];
+const title = displayTitle(post);
+// 丸が行頭に取り残されないよう、最後の1文字と丸の場所をつなげておく
+const chars = [...title];
+const last = chars.pop();
+const fullDate = formatDate(date);
+const searchText = searchable ? [fullTitle, ...tags, keywords, category].join(" ").toLowerCase() : undefined;
+---
+
+<div class="row" data-search={searchText} data-title={searchable ? title : undefined}><span><a href={postUrl(post)}><span class="head">{chars.join("")}</span><span class="end"><span class="tail">{last}</span><span class="sp"></span></span></a><button type="button" class="dot" aria-label={`カテゴリ：${category}`} style={`--w:${width}px;--c:${dot};--b:${bg};--f:${fg}`}><span class="pip" aria-hidden="true"><span class="lab">{category}</span></span></button></span><time class="date" datetime={date.toISOString().slice(0, 10)}>{shortDate ? fullDate.slice(5) : fullDate}</time></div>

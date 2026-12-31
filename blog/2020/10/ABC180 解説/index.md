@@ -3,6 +3,7 @@ title: 【Python】ABC180 解説
 date: 2020-10-17T00:00:00.000Z
 description: AtCoder Beginner Contest 180(ABC180)のPythonによる解答・解説を載せます.
 slug: abc-180-work-log
+category: 競技プログラミング
 tags: 
   - Python
   - 競プロ

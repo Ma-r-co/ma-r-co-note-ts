@@ -3,6 +3,7 @@ title: 【Python】ABC172 解説
 date: 2020-06-27T00:00:00.000Z
 description: AtCoder Beginner Contest 172(ABC172)に参加しました. 結果は4完755thでパフォーマンス1643. Pythonによる解答・解説を載せます.
 slug: abc-172-work-log
+category: 競技プログラミング
 tags: 
   - Python
   - 競プロ

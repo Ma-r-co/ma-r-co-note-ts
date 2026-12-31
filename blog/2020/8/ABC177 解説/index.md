@@ -3,6 +3,7 @@ title: 【Python】ABC177 解説
 date: 2020-08-29T00:00:00.000Z
 description: AtCoder Beginner Contest 177(ABC177)のPythonによる解答・解説を載せます.
 slug: abc-177-work-log
+category: 競技プログラミング
 tags: 
   - Python
   - 競プロ
