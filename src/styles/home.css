@@ -53,30 +53,46 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  min-height: 188px;
   overflow: hidden;
   border-radius: 14px;
   background: #f1f1ee;
 }
 
-.tile-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  height: 68px;
-  margin: 0;
-  padding: 0 16px 0 20px;
-  font-size: 13px;
-  font-weight: 500;
-}
-
-.tile-top span {
-  align-self: center;
-}
-
-.tile-top svg {
+/* アイキャッチ画像。ない記事は、カテゴリの色と絵柄で代わりにする */
+.eyecatch {
+  position: relative;
   flex: none;
-  height: 52px;
+  aspect-ratio: 2 / 1;
+  background: var(--tile);
+  color: var(--ink-on-tile);
+}
+
+.eyecatch img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.eyecatch svg {
+  position: absolute;
+  top: 27%;
+  left: 0;
+  width: 100%;
+  height: 46%;
+}
+
+.label {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 0 10px;
+  border-radius: 5px;
+  background: var(--tile);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 24px;
 }
 
 .tile a {
@@ -139,18 +155,17 @@
     gap: 10px;
   }
 
-  .tile {
-    min-height: 156px;
+  .label {
+    top: 7px;
+    left: 7px;
+    padding: 0 7px;
+    font-size: 10px;
+    line-height: 20px;
   }
 
-  .tile-top {
-    height: 46px;
-    padding: 0 10px 0 14px;
-    font-size: 11px;
-  }
-
-  .tile-top svg {
-    height: 28px;
+  .eyecatch svg {
+    top: 38%;
+    height: 44%;
   }
 
   .tile a {

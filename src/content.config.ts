@@ -13,12 +13,14 @@ const blog = defineCollection({
       return data.slug;
     },
   }),
-  schema: z.object({
+  schema: ({ image }) => z.object({
     title: z.string(),
     date: z.coerce.date(),
     description: z.string(),
     category: z.enum(CATEGORY_NAMES),
     tags: z.array(z.string()).default([]),
+    /** アイキャッチ画像。記事と同じフォルダの画像を ./画像.png の形で書く */
+    image: image().optional(),
     keywords: z.string().default(""),
   }),
 });

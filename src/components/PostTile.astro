@@ -1,18 +1,30 @@
 ---
+import { Image } from "astro:assets";
 import { CATEGORIES } from "../lib/categories";
 import { type Post, displayTitle, formatDate, postUrl } from "../lib/posts";
 import CategorySymbol from "./CategorySymbol.astro";
 
 interface Props {
   post: Post;
+  /** 最初の画面に入るタイルは、画像をすぐに読み込む */
+  eager?: boolean;
 }
-const { post } = Astro.props;
-const { category, date } = post.data;
+const { post, eager = false } = Astro.props;
+const { category, date, image } = post.data;
 const { tile, ink } = CATEGORIES[category];
 ---
 
-<li class="tile">
-  <p class="tile-top" style={`background:${tile};color:${ink}`}><span>{category}</span><CategorySymbol category={category} /></p>
+<li class="tile" style={`--tile:${tile};--ink-on-tile:${ink}`}>
+  <div class="eyecatch">
+    {
+      image ? (
+        <Image src={image} alt="" widths={[360, 720]} sizes="(max-width: 900px) 50vw, 360px" loading={eager ? "eager" : "lazy"} />
+      ) : (
+        <CategorySymbol category={category} />
+      )
+    }
+    <span class="label">{category}</span>
+  </div>
   <a href={postUrl(post)}>{displayTitle(post)}</a>
   <time class="date" datetime={date.toISOString().slice(0, 10)}>{formatDate(date)}</time>
 </li>

@@ -14,7 +14,7 @@ const posts = (await getPosts()).slice(0, 9);
     <h1 class="name">{SITE.title}<i></i></h1>
     <h2 class="visually-hidden">新しい記事</h2>
     <ul class="tiles">
-      {posts.map((post) => <PostTile post={post} />)}
+      {posts.map((post, index) => <PostTile post={post} eager={index < 3} />)}
     </ul>
     <p class="more"><a class="u" href="/archive/">すべての記事</a></p>
   </main>

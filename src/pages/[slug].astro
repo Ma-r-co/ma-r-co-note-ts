@@ -1,6 +1,7 @@
 ---
 import "katex/dist/katex.min.css";
 import "../styles/article.css";
+import { getImage } from "astro:assets";
 import { render } from "astro:content";
 import Badge from "../components/Badge.astro";
 import PostRow from "../components/PostRow.astro";
@@ -25,14 +26,15 @@ export const getStaticPaths = async () => {
 };
 
 const { post, related } = Astro.props;
-const { title, description, category, date } = post.data;
+const { title, description, category, date, image } = post.data;
 const { Content, remarkPluginFrontmatter } = await render(post);
+const shareImage = image && (await getImage({ src: image, width: 1200, height: 630, fit: "cover", format: "jpg" })).src;
 // 埋め込みコードに読み込みのscriptが付いていない記事だけ、こちらで読み込む
 const body = post.body ?? "";
 const needsTweetScript = body.includes("twitter-tweet") && !body.includes("widgets.js");
 ---
 
-<Layout title={title} description={description} type="article" floatingBar>
+<Layout title={title} description={description} type="article" image={shareImage} floatingBar>
   <main class="wrap">
     <article>
       <h1>{displayTitle(post)}</h1>

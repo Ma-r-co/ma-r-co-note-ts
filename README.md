@@ -23,6 +23,7 @@ date: 2026-01-01
 description: 検索結果に出る説明文
 slug: url-of-the-post
 category: IT
+image: ./eyecatch.png
 tags:
   - Astro
 keywords: Astro
@@ -31,6 +32,7 @@ keywords: Astro
 
 - `slug` がそのままURLになります(`/url-of-the-post/`)。小文字で書きます。
 - `category` は 競技プログラミング / IT / 資産運用 / ビジネス / その他 のどれかです。
+- `image` はアイキャッチ画像です。記事と同じフォルダに置きます。横1200×縦600pxくらいが目安です。省くと、カテゴリの色と絵柄が代わりに出ます。
 - 数式は `$...$`、広告を入れる場所には `<adsense></adsense>` と書きます。
 
 ## 公開
