@@ -1,0 +1,21 @@
+---
+import type { Category } from "../lib/categories";
+
+interface Props {
+  category: Category;
+}
+const { category } = Astro.props;
+---
+
+<svg viewBox="0 0 120 110" aria-hidden="true">
+  {category === "競技プログラミング" && <path d="M14 34l32 28-32 28M62 92h44" fill="none" stroke="currentColor" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" />}
+  {category === "IT" && <path d="M10 20h38v38H10zM60 20h38v38H60zM10 70h38v38H10zM98 89a19 19 0 1 1-38 0a19 19 0 1 1 38 0" fill="currentColor" />}
+  {category === "資産運用" && <path d="M10 74h24v36H10zM46 48h24v62H46zM82 18h24v92H82z" fill="currentColor" />}
+  {category === "ビジネス" && (
+    <Fragment>
+      <path d="M42 38V26a6 6 0 0 1 6-6h24a6 6 0 0 1 6 6v12" fill="none" stroke="currentColor" stroke-width="9" />
+      <path d="M12 38h96v24H12zM12 70h96v28H12z" fill="currentColor" />
+    </Fragment>
+  )}
+  {category === "その他" && <path d="M44 64a16 16 0 1 0 32 0a16 16 0 1 0-32 0M6 64a10 10 0 1 0 20 0a10 10 0 1 0-20 0M94 64a10 10 0 1 0 20 0a10 10 0 1 0-20 0" fill="currentColor" />}
+</svg>

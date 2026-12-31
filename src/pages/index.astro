@@ -1,15 +1,21 @@
 ---
-import PostRow from "../components/PostRow.astro";
+import "../styles/home.css";
+import PostTile from "../components/PostTile.astro";
 import Layout from "../layouts/Layout.astro";
 import { getPosts } from "../lib/posts";
+import { SITE } from "../lib/site";
 
-const posts = (await getPosts()).slice(0, 8);
+// 3列で9件。2列になる幅では、段がそろうように8件にする(CSS側)
+const posts = (await getPosts()).slice(0, 9);
 ---
 
-<Layout>
+<Layout home>
   <main class="wrap">
-    <h1 class="small">記事</h1>
-    {posts.map((post) => <PostRow post={post} />)}
+    <h1 class="name">{SITE.title}<i></i></h1>
+    <h2 class="visually-hidden">新しい記事</h2>
+    <ul class="tiles">
+      {posts.map((post) => <PostTile post={post} />)}
+    </ul>
     <p class="more"><a class="u" href="/archive/">すべての記事</a></p>
   </main>
 </Layout>

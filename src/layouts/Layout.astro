@@ -10,8 +10,10 @@ interface Props {
   noindex?: boolean;
   /** 記事ページ: スクロール後もサイト名と検索欄を出す */
   floatingBar?: boolean;
+  /** トップページ: 幅を広く使い、サイト名は見出しで大きく見せる */
+  home?: boolean;
 }
-const { title = SITE.title, description = SITE.description, type = "website", noindex = false, floatingBar = false } = Astro.props;
+const { title = SITE.title, description = SITE.description, type = "website", noindex = false, floatingBar = false, home = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, SITE.url).href;
 const image = new URL("/icons/icon-512x512.png", SITE.url).href;
 const fonts = `https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Noto+Sans+JP:wght@400;500${type === "article" ? "&family=M+PLUS+1+Code:wght@400" : ""}&display=swap`;
@@ -62,7 +64,7 @@ const fonts = `https://fonts.googleapis.com/css2?family=Inter:wght@400;500&famil
       )
     }
   </head>
-  <body class:list={{ "ads-off": !isProduction }}>
+  <body class:list={{ "ads-off": !isProduction, home }}>
     <header class="top wrap"><SiteBar /></header>
     {floatingBar && <div class="nav"><SiteBar /></div>}
     <slot />

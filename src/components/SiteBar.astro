@@ -4,7 +4,7 @@ import { SITE } from "../lib/site";
 import Icon from "./Icon.astro";
 ---
 
-<a class="site" href="/"><Icon />{SITE.title}</a>
+<a class="site" href="/"><Icon /><span>{SITE.title}</span></a>
 <form role="search" action="/search/" method="get">
   <input type="search" name="q" aria-label="記事を検索" placeholder="検索" autocomplete="off" enterkeyhint="search" />
 </form>
