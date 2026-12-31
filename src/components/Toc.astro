@@ -10,8 +10,8 @@ const top = Math.min(...items.map(({ depth }) => depth));
 
 {
   items.length > 1 && (
-    <details class="toc">
-      <summary>目次</summary>
+    <nav class="toc" aria-labelledby="toc-title">
+      <p id="toc-title">目次</p>
       <ul>
         {items.map(({ depth, slug, html }) => (
           <li style={depth > top ? `padding-left:${(depth - top) * 20}px` : undefined}>
@@ -19,6 +19,6 @@ const top = Math.min(...items.map(({ depth }) => depth));
           </li>
         ))}
       </ul>
-    </details>
+    </nav>
   )
 }

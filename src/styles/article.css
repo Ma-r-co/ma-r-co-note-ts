@@ -21,54 +21,39 @@ article {
 
 .toc {
   margin: 0 0 48px;
-  line-height: 1.7;
+  padding: 18px 0;
+  border: solid var(--line);
+  border-width: 1px 0;
+  font-size: 14px;
+  line-height: 1.6;
 }
 
-.toc summary {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 44px;
+.toc p {
+  margin: 0 0 8px;
   color: var(--sub);
-  list-style: none;
-  cursor: pointer;
-}
-
-.toc summary::-webkit-details-marker {
-  display: none;
-}
-
-.toc summary::after {
-  content: "";
-  width: 7px;
-  height: 7px;
-  border: solid currentColor;
-  border-width: 0 1.5px 1.5px 0;
-  transform: translateY(-2px) rotate(45deg);
-}
-
-.toc[open] summary::after {
-  transform: translateY(2px) rotate(225deg);
-}
-
-.toc summary:hover {
-  color: var(--ink);
-}
-
-.toc summary:focus-visible {
-  outline: 2px solid var(--ink);
-  outline-offset: 4px;
+  font-size: 13px;
 }
 
 .toc ul {
-  margin: 4px 0 0;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.toc a {
-  display: inline-block;
-  padding: 6px 0;
+.toc li + li {
+  margin-top: 5px;
+}
+
+@media (min-width: 641px) {
+  .toc {
+    display: grid;
+    grid-template-columns: 112px 1fr;
+    align-items: baseline;
+  }
+
+  .toc p {
+    margin: 0;
+  }
 }
 
 /* ---------- シェアボタン ---------- */
