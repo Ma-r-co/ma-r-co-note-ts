@@ -3,6 +3,7 @@ title: 【Python】ABC174 解説
 date: 2020-08-02T00:00:00.000Z
 description: AtCoder Beginner Contest 174(ABC174)に参加しました. 結果は5完1318thでパフォーマンス1417. Pythonによる解答・解説を載せます.
 slug: abc-174-work-log
+category: 競技プログラミング
 tags: 
   - Python
   - 競プロ

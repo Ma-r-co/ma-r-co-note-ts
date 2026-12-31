@@ -3,6 +3,7 @@ title: 【Python】ABC191 解説
 date: 2021-02-06T00:00:00.000Z
 description: AtCoder Beginner Contest 191(ABC191)に参加しました。結果は5完276位パフォーマンス2106. A~F問題の解説およびPython解答例を掲載します。
 slug: abc-191-work-log
+category: 競技プログラミング
 tags: 
   - Python
   - 競プロ

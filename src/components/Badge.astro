@@ -1,0 +1,11 @@
+---
+import { CATEGORIES, type Category } from "../lib/categories";
+
+interface Props {
+  category: Category;
+}
+const { category } = Astro.props;
+const { bg, fg } = CATEGORIES[category];
+---
+
+<span class="badge" style={`background:${bg};color:${fg}`}>{category}</span>

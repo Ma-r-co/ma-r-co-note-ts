@@ -3,6 +3,7 @@ title: 【Python】ABC175 解説
 date: 2020-08-15T00:00:00.000Z
 description: AtCoder Beginner Contest 175(ABC175)に参加しました. 結果は4完1065thでパフォーマンス1468. Pythonによる解答・解説を載せます.
 slug: abc-175-work-log
+category: 競技プログラミング
 tags: 
   - Python
   - 競プロ

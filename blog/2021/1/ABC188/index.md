@@ -3,6 +3,7 @@ title: 【Python】ABC188 解説
 date: 2021-01-10T00:00:00.000Z
 description: AtCoder Beginner Contest 188(ABC188)に参加しました。結果は全完239位パフォーマンス2092. A~F問題の解説およびPython解答例を掲載します。
 slug: abc-188-work-log
+category: 競技プログラミング
 tags: 
   - Python
   - 競プロ

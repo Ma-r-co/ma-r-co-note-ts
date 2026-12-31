@@ -1,0 +1,24 @@
+---
+import type { TocItem } from "../lib/markdown";
+
+interface Props {
+  items: TocItem[];
+}
+const { items } = Astro.props;
+const top = Math.min(...items.map(({ depth }) => depth));
+---
+
+{
+  items.length > 1 && (
+    <nav class="toc" aria-labelledby="toc-title">
+      <p id="toc-title">目次</p>
+      <ul>
+        {items.map(({ depth, slug, html }) => (
+          <li style={depth > top ? `padding-left:${(depth - top) * 20}px` : undefined}>
+            <a href={`#${slug}`} set:html={html} />
+          </li>
+        ))}
+      </ul>
+    </nav>
+  )
+}

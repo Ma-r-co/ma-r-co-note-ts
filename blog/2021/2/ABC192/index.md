@@ -3,6 +3,7 @@ title: 【Python】SOMPO HD プログラミングコンテスト2021（ABC192）
 date: 2021-02-20T00:00:00.000Z
 description: SOMPO HD プログラミングコンテスト2021(AtCoder Beginner Contest 192, ABC192)に参加しました。結果は6完384位パフォーマンス2027. A~F問題の解説およびPython解答例を掲載します。
 slug: abc-192-work-log
+category: 競技プログラミング
 tags: 
   - Python
   - 競プロ

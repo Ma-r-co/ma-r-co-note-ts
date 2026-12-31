@@ -1,0 +1,10 @@
+---
+// サイト名と検索欄。ヘッダーと、記事ページのスクロール後の表示で共用する。
+import { SITE } from "../lib/site";
+import Icon from "./Icon.astro";
+---
+
+<a class="site" href="/"><Icon /><span>{SITE.title}</span></a>
+<form role="search" action="/search/" method="get">
+  <input type="search" name="q" aria-label="記事を検索" placeholder="検索" autocomplete="off" enterkeyhint="search" />
+</form>

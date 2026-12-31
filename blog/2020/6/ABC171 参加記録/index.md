@@ -3,6 +3,7 @@ title: 【Python】ABC171 参加記録
 date: 2020-06-21T00:00:00.000Z
 description: AtCoder Beginner Contest 171(ABC171)に参加した. 結果は5完2532ndでパフォーマンス1092. Python解答を載せます. F問題の解説を更新しました.
 slug: abc-171-work-log
+category: 競技プログラミング
 tags: 
   - Python
   - 競プロ

@@ -3,6 +3,7 @@ title: 2022年10月 公認AMLスペシャリスト(CAMS)試験合格体験記
 date: 2022-10-18T00:00:00.000Z
 description: 公認AMLスペシャリスト(CAMS; Certified Anti-Money Laundering Specialist)試験に合格しました。その体験記と振り返りです。
 slug: how-to-get-certified-cams
+category: ビジネス
 tags: 
   - CAMS
   - AML

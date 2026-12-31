@@ -3,6 +3,7 @@ title: 【Python】ABC197 解説
 date: 2021-03-27T00:00:00.000Z
 description: AtCoder Beginner Contest 197(ABC197)に参加しました。結果は5完575位パフォーマンス1730. A~F問題の解説およびPython解答例を掲載します。
 slug: abc-197-work-log
+category: 競技プログラミング
 tags: 
   - Python
   - 競プロ
@@ -180,7 +181,7 @@ print(min(dp[N + 1]))
 
 <adsense></adsense>
 
-##　F - Construct a Palindrome
+## F - Construct a Palindrome
 解説AC。  
 うーん、これは難しい。思いつかない。。
 

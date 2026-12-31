@@ -1,0 +1,20 @@
+---
+import { CATEGORIES } from "../lib/categories";
+import { type Post, displayTitle, formatDate, postUrl } from "../lib/posts";
+import CategorySymbol from "./CategorySymbol.astro";
+
+interface Props {
+  post: Post;
+}
+const { post } = Astro.props;
+const { category, date } = post.data;
+---
+
+<li class="tile" style={`--icon:${CATEGORIES[category].icon}`}>
+  <a href={postUrl(post)}>{displayTitle(post)}</a>
+  <div class="tile-foot">
+    <time datetime={date.toISOString().slice(0, 10)}>{formatDate(date)}</time>
+    <span class="visually-hidden">{category}</span>
+    <CategorySymbol category={category} />
+  </div>
+</li>

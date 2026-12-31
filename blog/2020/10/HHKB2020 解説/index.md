@@ -3,6 +3,7 @@ title: 【Python】HHKB プログラミングコンテスト 2020 解説
 date: 2020-10-10T00:00:00.000Z
 description: HKB プログラミングコンテスト 2020 のPythonによる解答・解説を載せます.
 slug: hhkb2020-work-log
+category: 競技プログラミング
 tags: 
   - Python
   - 競プロ

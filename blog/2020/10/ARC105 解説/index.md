@@ -3,6 +3,7 @@ title: 【Python】ARC105 解説
 date: 2020-10-11T00:00:00.000Z
 description: AtCoder Regular Contest 105(ARC105)のPythonによる解答・解説を載せます.
 slug: arc-105-work-log
+category: 競技プログラミング
 tags: 
   - Python
   - 競プロ
@@ -103,7 +104,7 @@ print(ans)
 ```
 
 ## D - Let's Play Nim
-[ABC172-F](https://marco-note.net/abc-172-work-log/#f---unfair-nim)の経験が活かされた.  
+[ABC172-F](/abc-172-work-log/#f---unfair-nim)の経験が活かされた.  
 
 まず前提として, Nimというゲームは初期状態でどちらのプレイヤーが勝つか決まっている.  
 >  初期状態の各山の石の数のxorをとり、それが0で無ければ先手必勝、0であれば後手必勝です

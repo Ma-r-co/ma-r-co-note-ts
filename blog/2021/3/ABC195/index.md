@@ -3,6 +3,7 @@ title: 【Python】ABC195 パナソニックプログラミングコンテスト
 date: 2021-03-13T00:00:00.000Z
 description: AtCoder Beginner Contest 195(ABC195, パナソニックプログラミングコンテスト)に参加しました。結果は4完1127位パフォーマンス1406. A~F問題の解説およびPython解答例を掲載します。
 slug: abc-195-work-log
+category: 競技プログラミング
 tags: 
   - Python
   - 競プロ
@@ -145,7 +146,7 @@ print('Takahashi' if dp[0][0] else 'Aoki')
 
 <adsense></adsense>
 
-##　F - Coprime Present
+## F - Coprime Present
 解説AC。  
 
 解き方の検討すらつかなかった。。  

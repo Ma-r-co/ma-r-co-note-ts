@@ -3,6 +3,7 @@ title: 30代になって始めたAtCoder、Pythonで半年で水色になりま�
 date: 2020-06-07T00:00:00.000Z
 description: 30代になってからAtCoderを始めて、半年を経てようやく水色になりました. 使用言語はPython. 僕が実践した練習法を紹介します.
 slug: what-to-do-to-break-1200
+category: 競技プログラミング
 tags: 
   - Python
   - 競プロ

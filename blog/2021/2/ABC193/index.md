@@ -3,6 +3,7 @@ title: 【Python】キャディプログラミングコンテスト2021(ABC193) 
 date: 2021-02-27T00:00:00.000Z
 description: キャディプログラミングコンテスト2021(AtCoder Beginner Contest 193, ABC193)に参加しました。結果は4完1237位パフォーマンス1388. A~E問題の解説およびPython解答例を掲載します。
 slug: abc-193-work-log
+category: 競技プログラミング
 tags: 
   - Python
   - 競プロ
@@ -219,7 +220,7 @@ for X, Y, P, Q in query:
 
 <adsense></adsense>
 
-##　F - Zebraness
+## F - Zebraness
 TBA
 
 ## まとめ

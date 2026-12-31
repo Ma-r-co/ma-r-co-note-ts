@@ -3,6 +3,7 @@ title: 【Python】ACL Beginner Contest 解説
 date: 2020-09-26T00:00:00.000Z
 description: ACL Beginner Contest のPythonによる解答・解説を載せます.
 slug: aclbc-work-log
+category: 競技プログラミング
 tags: 
   - Python
   - 競プロ

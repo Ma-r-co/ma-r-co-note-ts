@@ -3,6 +3,7 @@ title: 【Python】エイシング プログラミング コンテスト 2020 �
 date: 2020-07-11T00:00:00.000Z
 description: Aising2020のPython解答・解説を載せます。
 slug: aising-2020-work-log
+category: 競技プログラミング
 tags: 
   - Python
   - 競プロ

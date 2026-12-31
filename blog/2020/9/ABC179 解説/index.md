@@ -3,6 +3,7 @@ title: 【Python】ABC179 解説
 date: 2020-09-19T00:00:00.000Z
 description: AtCoder Beginner Contest 179(ABC179)のPythonによる解答・解説を載せます.
 slug: abc-179-work-log
+category: 競技プログラミング
 tags: 
   - Python
   - 競プロ

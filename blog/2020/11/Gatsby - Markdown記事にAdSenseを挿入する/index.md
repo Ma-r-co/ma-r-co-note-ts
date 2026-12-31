@@ -3,12 +3,13 @@ title: Gatsby - MarkdownページにAdSenseを挿入する方法
 date: 2020-11-11T00:00:00.000Z
 description: GatsbyのMarkdownで作成したページの途中にAdSenseを挿入する方法をご紹介。以前はGatsbyサイトにGoogle AdSenseを導入する方法を紹介しました。今回は、Markdownページの途中にAdsenSenseを挿入する方法を説明します。
 slug: how-to-insert-adsense-to-markdown
+category: IT
 tags: 
   - Gatsby
 keywords: Gatsby
 ---
 
-以前に[GatsbyサイトにGoogle AdSenseを導入する方法](/how-to-introduce-adsense-to-gatsby)をご紹介しました。  
+以前に[GatsbyサイトにGoogle AdSenseを導入する方法](/how-to-introduce-adsense-to-gatsby/)をご紹介しました。  
 その方法では広告を表示したい場所にAdSense用のReactコンポーネントを配置する必要があるため、Markdownでコンテンツを作っている場合はページの途中に広告を表示することができませんでした。  
 そこで、今回はMarkdownで作成したページの途中にAdSenseを挿入する方法を説明します。
 
@@ -30,7 +31,7 @@ keywords: Gatsby
 
 ## 1. 準備
 **Google AdSenseスクリプトの挿入**および**AdSense用コンポーネントの準備**はできているものとします。  
-未済の場合は[前回記事](/how-to-introduce-adsense-to-gatsby)を参照してください。
+未済の場合は[前回記事](/how-to-introduce-adsense-to-gatsby/)を参照してください。
 
 ## 2. react-hypeのインストール
 `rehype-react`をインストールします。

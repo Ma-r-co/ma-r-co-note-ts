@@ -3,6 +3,7 @@ title: 【Python】AtCoder - Introduction to Heuristics Contest 解説
 date: 2020-06-28T00:00:00.000Z
 description: 初めてのHeuristics Contestに参加しました. 結果はB問題しか解けず... Pythonによる参考解答・解説を載せます.
 slug: introduction-to-heuristics-contest-work-log
+category: 競技プログラミング
 tags: 
   - Python
   - 競プロ

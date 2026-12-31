@@ -3,6 +3,7 @@ title: 【Python】ABC190 解説
 date: 2021-01-30T00:00:00.000Z
 description: AtCoder Beginner Contest 190(ABC190)に参加しました。結果は5完766位パフォーマンス1669. A~F問題の解説およびPython解答例を掲載します。
 slug: abc-190-work-log
+category: 競技プログラミング
 tags: 
   - Python
   - 競プロ

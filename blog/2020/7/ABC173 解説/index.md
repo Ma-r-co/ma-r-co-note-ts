@@ -3,6 +3,7 @@ title: 【Python】ABC173 解説
 date: 2020-07-05T00:00:00.000Z
 description: AtCoder Beginner Contest 173(ABC173)に参加しました. 結果は4完1372ndでパフォーマンス1404. Pythonによる解答・解説を載せます.
 slug: abc-173-work-log
+category: 競技プログラミング
 tags: 
   - Python
   - 競プロ

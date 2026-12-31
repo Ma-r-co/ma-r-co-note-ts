@@ -3,6 +3,7 @@ title: 【Python】ABC169 参加記録
 date: 2020-06-05T00:00:00.000Z
 description: AtCoder Beginner Contest 169(ABC169)に参加. 結果は5完846位でパフォーマンス1643. Pythonによる解答を載せます.
 slug: abc-169-work-log
+category: 競技プログラミング
 tags: 
   - Python
   - 競プロ
@@ -145,4 +146,4 @@ print(cnt)
 脊髄反射的にDPを実装したが$O(N^2S)$ になり間に合わず。無念。  
 考察が足りなかった.  
 こちらで解法を説明しています.  
-[【Python】ABC169 F - Knapsack for All Subsets 解説](/abc-169-f-work-log)
+[【Python】ABC169 F - Knapsack for All Subsets 解説](/abc-169-f-work-log/)

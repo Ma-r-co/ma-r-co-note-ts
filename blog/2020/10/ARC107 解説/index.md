@@ -3,6 +3,7 @@ title: 【Python】ARC107 解説
 date: 2020-10-31T00:00:00.000Z
 description: AtCoder Regular Contest 107(ARC107)のPythonによる解答・解説を載せます.
 slug: arc-107-work-log
+category: 競技プログラミング
 tags: 
   - Python
   - 競プロ
