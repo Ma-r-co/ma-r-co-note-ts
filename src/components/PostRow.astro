@@ -12,18 +12,14 @@ interface Props {
 }
 const { post, shortDate = false, searchable = false } = Astro.props;
 const { category, date, tags, keywords, title: fullTitle } = post.data;
-const { icon, bg, fg, width } = CATEGORIES[category];
 const fullDate = formatDate(date);
 const searchText = searchable ? [fullTitle, ...tags, keywords, category].join(" ").toLowerCase() : undefined;
 ---
 
 <div class="row" data-search={searchText}>
+  <span class="row-icon" style={`color:${CATEGORIES[category].icon}`}><CategorySymbol category={category} /><span class="visually-hidden">{category}</span></span>
   <div class="row-text">
     <a href={postUrl(post)}>{displayTitle(post)}</a>
     <time class="date" datetime={date.toISOString().slice(0, 10)}>{shortDate ? fullDate.slice(5) : fullDate}</time>
   </div>
-  <button type="button" class="cat" aria-label={`カテゴリ：${category}`} style={`--w:${width}px;--c:${icon};--b:${bg};--f:${fg}`}>
-    <CategorySymbol category={category} />
-    <span class="pip" aria-hidden="true"><span class="lab">{category}</span></span>
-  </button>
 </div>

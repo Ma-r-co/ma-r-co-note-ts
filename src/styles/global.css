@@ -72,6 +72,15 @@ mark {
   color: inherit;
 }
 
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 /* ---------- リンク ---------- */
 
 a {
@@ -81,7 +90,7 @@ a {
 
 /* ふだん下線がないリンクは、マウスを乗せると下線が出る */
 a:hover,
-.row:hover:not(:has(.cat:hover)) :is(a, .date) {
+.row:hover :is(a, .date) {
   text-decoration: underline;
   text-decoration-color: var(--accent);
   text-decoration-thickness: 3px;
@@ -190,9 +199,23 @@ footer a {
 .row {
   position: relative;
   display: flex;
-  align-items: flex-end;
-  gap: 16px;
+  gap: 14px;
   padding: 11px 0;
+}
+
+/* 絵柄の幅がちがっても、タイトルの左端をそろえる */
+.row-icon {
+  position: relative;
+  flex: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 26px;
+  height: 30px;
+}
+
+.row-icon svg {
+  height: 19px;
 }
 
 .row-text {
@@ -252,7 +275,7 @@ footer a {
   font-weight: 500;
 }
 
-/* ---------- カテゴリのアイコンとバッジ ---------- */
+/* ---------- カテゴリのバッジ ---------- */
 
 .badge {
   display: inline-block;
@@ -263,94 +286,6 @@ footer a {
   line-height: 22px;
   white-space: nowrap;
   vertical-align: 1px;
-}
-
-/* 見た目の幅は26px。押せる範囲は広げておく */
-.cat {
-  position: relative;
-  z-index: 1;
-  flex: none;
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
-  width: 40px;
-  height: 44px;
-  margin: -7px 0 -7px -14px;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--c);
-  font: inherit;
-  letter-spacing: inherit;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.cat:focus-visible {
-  outline-offset: -4px;
-}
-
-.cat svg {
-  height: 19px;
-  transition: opacity 0.12s ease;
-}
-
-/* アイコンの位置から左へ伸びて、名前つきのバッジになる */
-.pip {
-  position: absolute;
-  top: 11px;
-  right: 0;
-  width: 26px;
-  height: 22px;
-  overflow: hidden;
-  border-radius: 5px;
-  background: var(--b);
-  opacity: 0;
-  transition:
-    width 0.32s cubic-bezier(0.35, 0.6, 0.2, 1),
-    opacity 0.12s ease;
-}
-
-.lab {
-  position: absolute;
-  top: 0;
-  right: 0;
-  width: var(--w);
-  color: var(--f);
-  font-size: 12px;
-  font-weight: 500;
-  line-height: 22px;
-  text-align: center;
-  white-space: nowrap;
-}
-
-.cat.on {
-  z-index: 3;
-}
-
-.cat.on svg {
-  opacity: 0;
-}
-
-.cat.on .pip {
-  width: var(--w);
-  opacity: 1;
-}
-
-/* タッチ画面では、押したあとに :hover が残るため分けておく */
-@media (hover: hover) {
-  .cat:hover {
-    z-index: 3;
-  }
-
-  .cat:hover svg {
-    opacity: 0;
-  }
-
-  .cat:hover .pip {
-    width: var(--w);
-    opacity: 1;
-  }
 }
 
 /* ---------- 固定ページとフォーム ---------- */
@@ -432,8 +367,6 @@ footer a {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .pip,
-  .cat svg,
   .nav {
     transition: none !important;
   }
