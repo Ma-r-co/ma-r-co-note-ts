@@ -1,13 +1,12 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import { SITE } from "../lib/site";
 ---
 
 <Layout title="お問い合わせ" noindex>
   <main class="wrap page">
     <h1>お問い合わせ</h1>
     {/* Netlify Formsがビルド後のHTMLからこのフォームを見つけて受け付ける */}
-    <form class="contact" name="contact" method="post" action="/thanks/" data-netlify="true" data-netlify-recaptcha="true">
+    <form class="contact" name="contact" method="post" action="/thanks/" data-netlify="true" netlify-honeypot="bot-field">
       <input type="hidden" name="form-name" value="contact" />
       <label for="name">お名前<span>必須</span></label>
       <input id="name" name="name" type="text" autocomplete="name" required />
@@ -15,14 +14,9 @@ import { SITE } from "../lib/site";
       <input id="email" name="email" type="email" autocomplete="email" />
       <label for="message">お問い合わせ内容<span>必須</span></label>
       <textarea id="message" name="message" rows="7" required></textarea>
-      <div class="g-recaptcha" data-sitekey={SITE.recaptchaSiteKey}></div>
-      <p id="captcha-error" role="alert"></p>
-      <noscript><p>送信するには、ブラウザのJavaScriptを有効にしてください。</p></noscript>
+      {/* 迷惑送信よけ。人には見えない欄で、入力があるとNetlifyが受け付けない */}
+      <p hidden><label>この欄には入力しないでください<input name="bot-field" autocomplete="off" tabindex="-1" /></label></p>
       <button type="submit">送信</button>
     </form>
   </main>
-  <script is:inline async defer src="https://www.google.com/recaptcha/api.js?hl=ja"></script>
-  <script>
-    import "../scripts/contact";
-  </script>
 </Layout>
