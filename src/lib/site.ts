@@ -5,7 +5,7 @@ export const SITE = {
   twitter: "@marco_marticus",
   googleSiteVerification: "VlqJHuoT2MVEQTHfsITxNCg6bOLvmXMQnCxegBEQ3rk",
   analyticsId: "G-336YP0XSBD",
-  recaptchaSiteKey: "6LdGn6IZAAAAALP1ZCquqx_vOw64Di7ghraKV5dJ",
+  recaptchaSiteKey: "6Ld9r1QuAAAAAE2XTW0ONm1het8CuCkXiRvfu4w2",
   adsense: { client: "ca-pub-7416328580394075", slot: "4572443902" },
 } as const;
 
